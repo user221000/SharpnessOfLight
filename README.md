@@ -139,3 +139,46 @@ Unity must not:
 - decide final match state,
 - replace the server-side Gameplay simulation.
 
+## Repository snapshot
+
+This repository was imported as an initial vertical-slice client. A snapshot tag `v0.1.0` is created representing this initial import.
+
+## Git LFS (large file support)
+
+Some Unity projects include large binary assets. To keep the Git history small, we recommend using Git LFS for files such as textures, models, audio and large scene assets.
+
+Install Git LFS (Linux example):
+
+```bash
+sudo apt install git-lfs
+git lfs install
+```
+
+To track common Unity binary types:
+
+```bash
+git lfs track "*.png" "*.jpg" "*.psd" "*.fbx" "*.mp4" "*.wav" "*.unity" "*.asset"
+git add .gitattributes
+git commit -m "Track large Unity assets with Git LFS"
+```
+
+If you want to migrate existing large files into LFS (rewrites history), run locally after installing Git LFS:
+
+```bash
+git lfs migrate import --include="*.png,*.jpg,*.psd,*.fbx,*.mp4,*.wav,*.unity,*.asset" --include-ref=refs/heads/main
+git push --force --all origin
+git lfs push --all origin
+```
+
+WARNING: `git lfs migrate` rewrites repository history and requires a force-push; coordinate with collaborators before running.
+
+## Contributing
+
+- Open issues describing bugs or feature requests.
+- Create branches from `main` using the `feature/*` or `bugfix/*` prefixes.
+- Keep commits focused and add descriptive messages.
+
+## Contact
+
+For questions, contact the repository owner or open an issue.
+
